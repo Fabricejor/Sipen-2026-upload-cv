@@ -1,33 +1,273 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
+  --background: #f5f6f3;
   --foreground: #080808;
   --sipen-black: #080808;
-  --sipen-surface: #ffffff;
-  --sipen-surface-muted: #f6f7f9;
-  --sipen-border: #e5e7eb;
-  --sipen-green: #0a922d;
-  --sipen-green-hover: #087a25;
-  --sipen-green-light: #12b33a;
-  --sipen-green-soft: #e8f7ec;
+  --sipen-green: #16a34a;
+  --sipen-green-dark: #15803d;
+  --sipen-lime: #c6f536;
+  --sipen-white: #ffffff;
+  --sipen-pearl: #f5f6f3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --color-sipen-black: var(--sipen-black);
+  --color-sipen-green: var(--sipen-green);
+  --color-sipen-lime: var(--sipen-lime);
+  --color-sipen-pearl: var(--sipen-pearl);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html,
 body {
   height: 100%;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--sipen-pearl);
+  color: var(--sipen-black);
+  font-family: var(--font-sans);
+  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(198, 245, 54, 0.45);
+  color: #080808;
+}
+
+/* ============================================================
+   Apple iOS 26 / macOS Sequoia — Pure CSS Liquid Glass System
+   ============================================================ */
+
+/* Pearl canvas with luminous soft radial halos for real glass refraction */
+.liquid-canvas {
+  background-color: #f5f6f3;
+  background-image:
+    radial-gradient(
+      62% 52% at 86% 12%,
+      rgba(22, 163, 74, 0.11) 0%,
+      rgba(22, 163, 74, 0.03) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      48% 46% at 94% 88%,
+      rgba(198, 245, 54, 0.2) 0%,
+      rgba(22, 163, 74, 0.05) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      44% 42% at 14% 88%,
+      rgba(22, 163, 74, 0.08) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      60% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.92) 0%,
+      transparent 72%
+    );
+}
+
+/* Main right-hand luminous glass workspace surface */
+.liquid-glass-surface {
+  position: relative;
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(245, 249, 244, 0.62) 55%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 60px -28px rgba(8, 8, 8, 0.12),
+    0 8px 24px -12px rgba(22, 163, 74, 0.08),
+    0 0 0 1px rgba(8, 8, 8, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(22, 163, 74, 0.06);
+}
+
+.liquid-glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      68% 42% at 18% 0%,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0) 64%
+    ),
+    radial-gradient(
+      48% 36% at 92% 96%,
+      rgba(198, 245, 54, 0.14) 0%,
+      rgba(22, 163, 74, 0.05) 45%,
+      transparent 72%
+    );
+}
+
+/* Elevated frosted card (file preview, upload progress, cooldown, privacy) */
+.liquid-glass-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 16px 36px -20px rgba(8, 8, 8, 0.14),
+    0 4px 12px -6px rgba(8, 8, 8, 0.05),
+    0 0 0 1px rgba(8, 8, 8, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.liquid-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+}
+
+/* Tactile Liquid Glass capsule (WhatsApp button, Help button, Security badges) */
+.liquid-glass-pill {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 20px -12px rgba(8, 8, 8, 0.16),
+    0 1px 2px rgba(8, 8, 8, 0.04),
+    0 0 0 1px rgba(8, 8, 8, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.liquid-glass-pill:hover {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(246, 252, 247, 0.78) 100%
+  );
+  box-shadow:
+    0 12px 26px -12px rgba(22, 163, 74, 0.2),
+    0 2px 6px rgba(8, 8, 8, 0.05),
+    0 0 0 1px rgba(22, 163, 74, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Translucent dark glass capsule inside the obsidian SIPEN hero panel */
+.liquid-glass-dark-pill {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 24px -14px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Obsidian hero panel specular glass rim */
+.liquid-hero-panel {
+  position: relative;
+  background-color: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 28px 64px -26px rgba(8, 8, 8, 0.55),
+    0 8px 24px -12px rgba(8, 8, 8, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Frosted dropzone surface */
+.liquid-glass-dropzone {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow:
+    0 12px 30px -20px rgba(8, 8, 8, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.liquid-glass-dropzone-active {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 249, 238, 0.85) 0%,
+    rgba(22, 163, 74, 0.1) 100%
+  );
+  box-shadow:
+    0 0 0 4px rgba(22, 163, 74, 0.14),
+    0 18px 36px -18px rgba(22, 163, 74, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Liquid Glass Help Sheet / Modal */
+.liquid-glass-modal {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.93) 0%,
+    rgba(246, 249, 245, 0.85) 100%
+  );
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 32px 80px -20px rgba(8, 8, 8, 0.32),
+    0 0 0 1px rgba(8, 8, 8, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Luminous primary Apple-style action button */
+.liquid-primary-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1bb554 0%, #16a34a 55%, #138a3e 100%);
+  box-shadow:
+    0 12px 24px -10px rgba(22, 163, 74, 0.55),
+    0 2px 6px -2px rgba(8, 8, 8, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.liquid-primary-btn:hover {
+  background: linear-gradient(180deg, #1dc25a 0%, #159443 60%, #117b37 100%);
+  box-shadow:
+    0 16px 28px -10px rgba(22, 163, 74, 0.62),
+    0 4px 10px -4px rgba(8, 8, 8, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

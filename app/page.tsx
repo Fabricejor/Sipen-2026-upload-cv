@@ -1,5 +1,5 @@
-import { CvUploadPortal } from "@/components/sipen/CvUploadPortal";
+import { UploadPage } from "@/components/upload/UploadPage";
 
 export default function HomePage() {
-  return <CvUploadPortal />;
+  return <UploadPage />;
 }
