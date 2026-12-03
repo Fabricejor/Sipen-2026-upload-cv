@@ -3,7 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Handshake, Rocket, Star } from "lucide-react";
+import { ArrowUpRight, Handshake, Rocket, Star } from "lucide-react";
+import { WhatsAppIcon } from "@/components/upload/WhatsAppIcon";
+import { WHATSAPP_BOT_URL } from "@/lib/upload-cv";
 
 const BENEFITS = [
   {
@@ -146,46 +148,84 @@ export function SipenHeroDesktop() {
 
 export function SipenHeroMobile() {
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="liquid-hero-panel relative mx-4 shrink-0 overflow-hidden rounded-[22px] text-white md:hidden"
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className="relative z-10 w-full shrink-0 overflow-hidden rounded-t-[30px] bg-[#080808] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.28)] md:hidden"
     >
+      {/* Background salon photo + glossy obsidian liquid glass wave */}
       <Image
         src="/images/sipen-salon-bg.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-bottom opacity-45 grayscale-[25%]"
+        className="object-cover object-center opacity-35 grayscale-[20%]"
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(160deg, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.74) 55%, rgba(8,8,8,0.92) 100%)",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full opacity-55 blur-2xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(22, 163, 74, 0.7) 0%, rgba(198, 245, 54, 0.25) 50%, transparent 72%)",
+            "linear-gradient(165deg, rgba(16,24,14,0.82) 0%, rgba(8,8,8,0.88) 55%, rgba(8,8,8,0.96) 100%)",
         }}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 px-4 py-2.5">
-        <h2 className="text-[17px] leading-tight font-semibold tracking-[-0.025em]">
-          <span className="text-white">Votre talent, </span>
-          <span className="text-[#C6F536]">notre opportunité</span>
+      {/* Specular curved glass top dome reflection */}
+      <div
+        className="pointer-events-none absolute -top-10 inset-x-4 h-24 rounded-full opacity-35 blur-md"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.65) 0%, rgba(198,245,54,0.2) 45%, transparent 72%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Translucent green liquid glass orbs on left & right rims (matching mockup) */}
+      <div
+        className="pointer-events-none absolute -top-8 -left-10 h-28 w-28 rounded-full border border-[#C6F536]/30 opacity-75 blur-[1px]"
+        style={{
+          background:
+            "radial-gradient(circle at 60% 45%, rgba(198,245,54,0.5) 0%, rgba(22,163,74,0.38) 45%, transparent 75%)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-4 -right-8 h-28 w-28 rounded-full border border-[#C6F536]/35 opacity-75"
+        style={{
+          background:
+            "radial-gradient(circle at 35% 45%, rgba(198,245,54,0.36) 0%, rgba(22,163,74,0.28) 52%, transparent 78%)",
+          boxShadow: "inset 0 1px 1px rgba(255,255,255,0.35)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Hero Copy + Compact Smoked-Glass WhatsApp Pill */}
+      <div className="relative z-10 px-5 pt-3.5 pb-7">
+        <h2 className="text-[22px] leading-[1.08] font-bold tracking-[-0.03em]">
+          <span className="block text-white">Votre talent,</span>
+          <span className="block text-[#C6F536]">notre opportunité</span>
         </h2>
-        <p className="mt-0.5 text-[11px] leading-snug text-white/75">
+
+        <p className="mt-1.5 max-w-[270px] text-[11px] leading-snug text-white/80">
           Déposez votre CV et accédez à des opportunités uniques au SIPEN 2026.
         </p>
+
+        <div className="mt-2.5">
+          <a
+            href={WHATSAPP_BOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Continuer sur WhatsApp (+221 78 440 39 39)"
+            className="liquid-glass-dark-pill inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-white/95 transition-colors hover:border-[#C6F536]/45"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+            <span>Continuer sur WhatsApp</span>
+            <ArrowUpRight className="h-3 w-3 text-[#C6F536]" strokeWidth={2.2} />
+          </a>
+        </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 }

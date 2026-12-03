@@ -5,7 +5,7 @@ const SECURITY_ITEMS = [
   {
     id: "secure",
     label: "100 % sécurisé",
-    Icon: ShieldCheck,
+    Icon: LockKeyhole,
   },
   {
     id: "fast",
@@ -15,7 +15,7 @@ const SECURITY_ITEMS = [
   {
     id: "protected",
     label: "Vos données protégées",
-    Icon: LockKeyhole,
+    Icon: ShieldCheck,
   },
 ] as const;
 
@@ -25,17 +25,17 @@ export function SecurityBadges() {
       aria-label="Garanties de sécurité et confidentialité"
       className="w-full"
     >
-      {/* Mobile (< 640px): 3 compact Liquid Glass columns */}
-      <ul className="grid grid-cols-3 gap-1.5 sm:hidden">
+      {/* Mobile (< 640px): 3 floating circular Liquid Glass orbs matching mockup */}
+      <ul className="grid grid-cols-3 gap-2 sm:hidden">
         {SECURITY_ITEMS.map(({ id, label, Icon }) => (
           <li
             key={id}
-            className="liquid-glass-pill flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2 text-center"
+            className="flex flex-col items-center justify-start gap-1 text-center"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A]/10 text-[#16A34A]">
-              <Icon className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+            <span className="liquid-orb-badge flex h-8.5 w-8.5 items-center justify-center rounded-full text-[#080808]">
+              <Icon className="h-4 w-4 text-[#080808]" strokeWidth={1.9} aria-hidden="true" />
             </span>
-            <span className="text-[10px] leading-tight font-medium text-[#080808]/80">
+            <span className="text-[9.5px] leading-[1.2] font-medium text-[#080808]/80">
               {label}
             </span>
           </li>
